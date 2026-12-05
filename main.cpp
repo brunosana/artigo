@@ -60,8 +60,8 @@ bool kDrawGrid = false;
 std::string kCurrentIndex = "01";
 
 // Câmera: gira em torno do centro da cena para que o volume dos objetos apareça.
-constexpr float kCameraYawDeg      = .0f;  // rotação horizontal
-constexpr float kCameraPitchDeg    = .0f;  // inclinação (positivo = vista de cima)
+float kCameraYawDeg      = 0.0f;  // rotação horizontal
+float kCameraPitchDeg    = 0.0f;  // inclinação (positivo = vista de cima)
 
 // Esfera: resolução da malha.
 constexpr int   kSphereStacks      = 32;     // divisões de polo a polo
@@ -126,7 +126,7 @@ float objectExtent(const SceneObject& object) {
 // ============================================================================
 // Grid
 // ============================================================================
-void drawGrid(float halfSize = 20.0f, float step = .5f, bool highlightAxes = true) {
+void drawGrid(float halfSize = 40.0f, float step = .5f, bool highlightAxes = false) {
     if (step <= 0.0f || halfSize <= 0.0f) return;
 
     // Salva se a iluminação estava ativa e desativa para não alterar as cores do grid
@@ -143,7 +143,7 @@ void drawGrid(float halfSize = 20.0f, float step = .5f, bool highlightAxes = tru
         float deltaZ = -1.0f;
 
         // Linhas paralelas ao eixo Z (variam em X)
-        if (highlightAxes && coord == 0.0f && false) {
+        if (highlightAxes && coord == 0.0f) {
             glColor3f(0.2f, 0.2f, 0.8f); // Eixo Z em azul
         } else {
             glColor3f(0.45f, 0.45f, 0.45f); // Cor padrão do grid
@@ -152,7 +152,7 @@ void drawGrid(float halfSize = 20.0f, float step = .5f, bool highlightAxes = tru
         glVertex3f(coord, deltaZ,  halfSize);
 
         // Linhas paralelas ao eixo X (variam em Z)
-        if (highlightAxes && coord == 0.0f && false) {
+        if (highlightAxes && coord == 0.0f) {
             glColor3f(0.8f, 0.2f, 0.2f); // Eixo X em vermelho
         } else {
             glColor3f(0.45f, 0.45f, 0.45f); // Cor padrão do grid
@@ -845,7 +845,7 @@ int contains(const std::vector<std::string_view>& args, std::string_view value) 
         }
     }
 
-    return 0;
+    return -1;
 }
 
 void initializeParams(int argc, char* argv[]) {
@@ -857,7 +857,7 @@ void initializeParams(int argc, char* argv[]) {
         sliced.emplace_back(argv[i]);
     }
     
-    if(contains(sliced, "--grid")) {
+    if(contains(sliced, "--grid") >= 0) {
         config::kDrawGrid = true;
     }
 
@@ -865,6 +865,19 @@ void initializeParams(int argc, char* argv[]) {
     int index = contains(sliced, "--prefix=");
     if(index>=0) {
         config::kCurrentIndex = std::string(sliced[index]).substr(9);
+    }
+    
+    int camPosition = contains(sliced, "--rotation=");
+    if(camPosition>=0) {
+    float rotationX, rotationY;
+    std::sscanf(
+        std::string(sliced[camPosition]).c_str(),
+        "--rotation=%f,%f",
+        &rotationX,
+        &rotationY
+    );
+        config::kCameraYawDeg = rotationX;
+        config::kCameraPitchDeg = rotationY;
     }
 }
 
