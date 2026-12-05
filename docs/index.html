@@ -1080,10 +1080,13 @@
             })
             .then(() => {
                 buttonText.textContent = "Enviado com Sucesso!";
+                buttonText.classList.add("text-emerald-400");
+                buttonText.disabled = true;
             })
             .catch((err) => {
-                console.err(err);
-                buttonText.textContent = "Erro ao enviar :()";
+                console.error(err);
+                buttonText.textContent = "Erro ao enviar - Tente novamente";
+                buttonText.classList.add("text-rose-400");
             });
         }
 
