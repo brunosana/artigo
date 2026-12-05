@@ -268,7 +268,7 @@
             <!-- Viewport do Estímulo Visual (Canvas Procedural Calibrado) -->
             <div class="w-full bg-neutralLab-900 border border-neutral-800 rounded-2xl p-2 sm:p-3 shadow-2xl mb-5 relative overflow-hidden">
                 <div id="canvas-wrapper" class="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#141418] relative flex items-center justify-center">
-                    <canvas id="stimulus-canvas" class="w-full h-full block"></canvas>
+                    <!-- <canvas id="stimulus-canvas" class="w-full h-full block"></canvas> -->
                 </div>
             </div>
 
@@ -405,6 +405,17 @@
                     <div id="metric-accuracy" class="text-xl font-bold text-emerald-400 font-mono mt-0.5">0%</div>
                 </div>
             </div>
+            <!-- Área de Envio de respostas -->
+             <div class="flex items-center justify-between mb-2">
+                <button
+                    type="button"
+                    onclick="sendAnswers()"
+                    class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2
+                    bg-neutral-800 text-neutral-500
+                    enabled:bg-indigo-600 enabled:hover:bg-indigo-500 enabled:text-white enabled:shadow-lg enabled:shadow-indigo-600/25 enabled:cursor-pointer">
+                    <span id="parse-answers">Enviar Respostas</span>
+                </button>
+            </div>
 
             <!-- Tabela de Resumo das Amostras Coletadas -->
             <div class="mb-6">
@@ -430,19 +441,6 @@
 
             <!-- Pré-visualização do Payload JSON -->
             <div>
-                <div class="flex items-center justify-between mb-2">
-                    <button
-                        type="button"
-                        onclick="sendAnswers()"
-                        class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2
-                        bg-neutral-800 text-neutral-500
-                        enabled:bg-indigo-600 enabled:hover:bg-indigo-500 enabled:text-white enabled:shadow-lg enabled:shadow-indigo-600/25 enabled:cursor-pointer">
-                        <span id="parse-answers">Enviar Respostas</span>
-                    </button>
-                    <button type="button" 
-                        class="text-xs font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 cursor-pointer">
-                    </button>
-                </div>
                 <pre id="json-preview-box" class="w-full max-h-60 overflow-auto p-4 rounded-xl bg-neutralLab-950 border border-neutral-800 font-mono text-xs text-emerald-300/90 leading-relaxed hidden"></pre>
             </div>
         </section>
@@ -471,7 +469,7 @@
          * 5. Perspectiva Aérea (Névoa Atmosférica / Contraste)
          * ============================================================================
          */
-        const STIMULI_DATASET = [
+        const STIMULI_DATASET_MOCK = [
             {
                 id: "STIM_01_OCCLUSION",
                 cueName: "Oclusão (Sobreposição)",
@@ -563,6 +561,115 @@
                     drawFoggyCylinder(ctx, w * 0.63, h * 0.58, 66, 110, "#06B6D4", "B", false);
                 }
             }
+        ];
+
+        const CUES = {
+            PROJECTION: "Apenas Projeção",
+            OCCLUSION: "Oclusão (Sobreposição)",
+            LINEAR_PERSPECTIVE: "Perspectiva Linear"
+        };
+
+        const STIMULI_DATASET = [
+            {
+                id: "CG_01A_RAW",
+                cueName: CUES.PROJECTION,
+                imagePath: "assets/projection/01/01_orthographic.jpg",
+            },
+            {
+                id: "CG_01B_RAW",
+                cueName: CUES.PROJECTION,
+                imagePath: "assets/projection/01/01_perspective.jpg",
+            },
+            {
+                id: "CG_02A_RAW",
+                cueName: CUES.PROJECTION,
+                imagePath: "assets/projection/02/02_orthographic.jpg",
+            },
+            {
+                id: "CG_02B_RAW",
+                cueName: CUES.PROJECTION,
+                imagePath: "assets/projection/02/02_perspective.jpg",
+            },
+            {
+                id: "CG_03A_RAW",
+                cueName: CUES.PROJECTION,
+                imagePath: "assets/projection/03/03_orthographic.jpg",
+            },
+            {
+                id: "CG_03B_RAW",
+                cueName: CUES.PROJECTION,
+                imagePath: "assets/projection/03/03_perspective.jpg",
+            },
+            {
+                id: "CG_04A_OCCLUSION",
+                cueName: CUES.OCCLUSION,
+                imagePath: "assets/occlusion/04/04_orthographic.jpg",
+            },
+            {
+                id: "CG_04B_OCCLUSION",
+                cueName: CUES.OCCLUSION,
+                imagePath: "assets/occlusion/04/04_perspective.jpg",
+            },
+            {
+                id: "CG_05A_OCCLUSION",
+                cueName: CUES.OCCLUSION,
+                imagePath: "assets/occlusion/05/05_orthographic.jpg",
+            },
+            {
+                id: "CG_05B_OCCLUSION",
+                cueName: CUES.OCCLUSION,
+                imagePath: "assets/occlusion/05/05_perspective.jpg",
+            },
+            {
+                id: "CG_06A_OCCLUSION",
+                cueName: CUES.OCCLUSION,
+                imagePath: "assets/occlusion/06/06_orthographic.jpg",
+            },
+            {
+                id: "CG_06B_OCCLUSION",
+                cueName: CUES.OCCLUSION,
+                imagePath: "assets/occlusion/06/06_perspective.jpg",
+            },
+            {
+                id: "CG_07A_LIN_PERSPECTIVE",
+                cueName: CUES.LINEAR_PERSPECTIVE,
+                imagePath: "assets/linear_perspective/07/07_orthographic.jpg",
+            },
+            {
+                id: "CG_07B_LIN_PERSPECTIVE",
+                cueName: CUES.LINEAR_PERSPECTIVE,
+                imagePath: "assets/linear_perspective/07/07_perspective.jpg",
+            },
+            {
+                id: "CG_08A_LIN_PERSPECTIVE",
+                cueName: CUES.LINEAR_PERSPECTIVE,
+                imagePath: "assets/linear_perspective/08/08_orthographic.jpg",
+            },
+            {
+                id: "CG_08B_LIN_PERSPECTIVE",
+                cueName: CUES.LINEAR_PERSPECTIVE,
+                imagePath: "assets/linear_perspective/08/08_perspective.jpg",
+            },
+            {
+                id: "CG_09A_LIN_PERSPECTIVE",
+                cueName: CUES.LINEAR_PERSPECTIVE,
+                imagePath: "assets/linear_perspective/09/09_orthographic.jpg",
+            },
+            {
+                id: "CG_09B_LIN_PERSPECTIVE",
+                cueName: CUES.LINEAR_PERSPECTIVE,
+                imagePath: "assets/linear_perspective/09/09_perspective.jpg",
+            },
+            {
+                id: "CG_10A_LIN_PERSPECTIVE",
+                cueName: CUES.LINEAR_PERSPECTIVE,
+                imagePath: "assets/linear_perspective/10/10_orthographic.jpg",
+            },
+            {
+                id: "CG_10B_LIN_PERSPECTIVE",
+                cueName: CUES.LINEAR_PERSPECTIVE,
+                imagePath: "assets/linear_perspective/10/10_perspective.jpg",
+            },
         ];
 
         const ANSWER_LABELS = {
@@ -682,13 +789,13 @@
             document.getElementById("selection-feedback").className = "text-xs font-mono text-neutral-500";
 
             // Renderiza o estímulo no Canvas e inicia o cronômetro no exato frame de pintura
-            const canvas = document.getElementById("stimulus-canvas");
+            // const canvas = document.getElementById("stimulus-canvas");
             const wrapper = document.getElementById("canvas-wrapper");
             wrapper.classList.remove("stimulus-fade");
             void wrapper.offsetWidth; // Reflow para reiniciar animação
             wrapper.classList.add("stimulus-fade");
 
-            renderCurrentCanvas();
+            renderCurrentImage();
 
             // Sincroniza o início do cronômetro com o próximo frame de pintura do navegador
             requestAnimationFrame(() => {
@@ -717,13 +824,23 @@
                 stimulus.render(ctx, rect.width, rect.height);
             }
         }
+        
+        function renderCurrentImage() {
+            const wrapper = document.getElementById("canvas-wrapper");
+            if (!wrapper) return;
+
+            const stimulus = STIMULI_DATASET[state.currentIndex];
+            if (stimulus) {
+                wrapper.innerHTML = `<img src="${stimulus.imagePath}" alt="${stimulus.id} - ${stimulus.cueName}" class="w-full h-full object-contain rounded-xl">`;
+            }
+        }
 
         // Redimensionamento responsivo do Canvas
-        window.addEventListener("resize", () => {
-            if (!document.getElementById("screen-experiment").classList.contains("hidden")) {
-                renderCurrentCanvas();
-            }
-        });
+        // window.addEventListener("resize", () => {
+        //     if (!document.getElementById("screen-experiment").classList.contains("hidden")) {
+        //         renderCurrentCanvas();
+        //     }
+        // });
 
         /**
          * Registra a seleção do usuário e calcula o tempo exato em milissegundos (ms)

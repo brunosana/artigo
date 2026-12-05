@@ -1,0 +1,5 @@
+. Um objeto menor que o outro porém na mesma posição
+. Alterando a rotação da camera:
+
+
+Comando: ./renderer cena.txt --prefix=09 --rotation=15.0,15.0
