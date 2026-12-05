@@ -146,7 +146,7 @@
                     Estudo de Percepção Espacial em Computação Gráfica
                 </h1>
                 <p class="text-sm text-neutral-400 leading-relaxed">
-                    Você visualizará uma sequência de <strong class="text-neutral-200">5 cenas renderizadas</strong> contendo dois objetos rotulados como <strong class="text-amber-400">A</strong> e <strong class="text-cyan-400">B</strong>. Observe cada imagem com atenção e indique qual objeto aparenta estar mais distante do observador. Responda com naturalidade.
+                    Você visualizará uma sequência de <strong class="text-neutral-200"><span id="scene-count">10</span> cenas renderizadas</strong> contendo dois objetos rotulados como <strong class="text-amber-400">A</strong> e <strong class="text-cyan-400">B</strong>. Observe cada imagem com atenção e indique qual objeto aparenta estar mais distante do observador. Responda com naturalidade.
                 </p>
             </div>
 
@@ -154,10 +154,10 @@
                 <!-- Campo: Nome -->
                 <div>
                     <label for="participant-name" class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">
-                        Nome Completo ou Identificador <span class="text-rose-400">*</span>
+                        Nome Completo<span class="text-rose-400">*</span>
                     </label>
                     <input type="text" id="participant-name" name="name" required autocomplete="off"
-                        placeholder="Ex: Ana Silva ou Participante_01"
+                        placeholder="Ex: Ana Silva"
                         class="w-full px-4 py-3 rounded-xl bg-neutralLab-900 border border-neutral-700 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all">
                 </div>
 
@@ -191,7 +191,7 @@
                         <label class="cursor-pointer">
                             <input type="radio" name="age_group" value="Idoso (60+ anos)" class="peer sr-only">
                             <div class="px-3.5 py-3 rounded-xl bg-neutralLab-900 border border-neutral-700/90 text-sm text-neutral-300 peer-checked:border-indigo-500 peer-checked:bg-indigo-500/10 peer-checked:text-white hover:border-neutral-600 transition-all flex items-center justify-between">
-                                <span>Idoso</span>
+                                <span>Pós Adulto</span>
                                 <span class="text-xs font-mono text-neutral-400">60+ anos</span>
                             </div>
                         </label>
@@ -704,6 +704,8 @@
         const nameInput = document.getElementById("participant-name");
         const startBtn = document.getElementById("start-experiment-btn");
         const helperText = document.getElementById("form-helper-text");
+        const sceneCount = document.getElementById("scene-count");
+        sceneCount.textContent = STIMULI_DATASET.length;
 
         function validateDemographicsForm() {
             const nameVal = nameInput.value.trim();
