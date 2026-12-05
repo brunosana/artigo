@@ -77,19 +77,19 @@
     <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between text-xs text-neutral-400">
         <div class="flex items-center gap-2.5">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="font-mono tracking-wider uppercase text-[11px] font-medium">LAB-CG // PROTOCOLO V2.4</span>
+            <span class="font-mono tracking-wider uppercase text-[11px] font-medium">LAB-CG • V2.4</span>
         </div>
 
         <div class="flex items-center gap-3">
             <!-- Toggle Modo Pesquisador (Telemetria em Tempo Real) -->
-            <button id="toggle-researcher-btn" type="button" onclick="toggleResearcherMode()"
+            <!-- <button id="toggle-researcher-btn" type="button" onclick="toggleResearcherMode()"
                 class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-neutral-700/80 bg-neutralLab-850/80 hover:bg-neutralLab-800 text-neutral-300 transition-all cursor-pointer"
                 title="Exibir telemetria de cronometragem em tempo real">
                 <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                 </svg>
                 <span>Modo Pesquisador: <strong id="researcher-status-label" class="text-indigo-400">OFF</strong></span>
-            </button>
+            </button> -->
 
             <!-- Toggle Calibração de Luminância (Escuro Neutro / Claro Neutro) -->
             <button id="toggle-theme-btn" type="button" onclick="toggleCalibrationTheme()"
@@ -431,15 +431,19 @@
             <!-- Pré-visualização do Payload JSON -->
             <div>
                 <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-300">
-                        Payload Científico Estruturado (JSON)
-                    </h3>
-                    <button type="button" onclick="copyJsonPayload()"
+                    <button
+                        type="button"
+                        onclick="sendAnswers()"
+                        class="w-full py-3.5 px-6 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2
+                        bg-neutral-800 text-neutral-500
+                        enabled:bg-indigo-600 enabled:hover:bg-indigo-500 enabled:text-white enabled:shadow-lg enabled:shadow-indigo-600/25 enabled:cursor-pointer">
+                        <span id="parse-answers">Enviar Respostas</span>
+                    </button>
+                    <button type="button" 
                         class="text-xs font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 cursor-pointer">
-                        <span id="copy-json-label">Copiar JSON</span>
                     </button>
                 </div>
-                <pre id="json-preview-box" class="w-full max-h-60 overflow-auto p-4 rounded-xl bg-neutralLab-950 border border-neutral-800 font-mono text-xs text-emerald-300/90 leading-relaxed"></pre>
+                <pre id="json-preview-box" class="w-full max-h-60 overflow-auto p-4 rounded-xl bg-neutralLab-950 border border-neutral-800 font-mono text-xs text-emerald-300/90 leading-relaxed hidden"></pre>
             </div>
         </section>
 
@@ -452,7 +456,7 @@
 
     <!-- Rodapé Discreto -->
     <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 text-center text-[11px] text-neutral-500">
-        Ambiente controlado para experimentos de Computação Gráfica e Psicofísica Visual • Cronometragem via <code class="font-mono text-neutral-400">DOMHighResTimeStamp</code>
+        Ambiente controlado e fechado • Voltado para fins acadêmicos
     </footer>
 
     <script>
@@ -929,11 +933,39 @@
             textarea.select();
             document.execCommand("copy");
             document.body.removeChild(textarea);
-
+            
             const label = document.getElementById("copy-json-label");
             label.textContent = "Copiado!";
             showToast("JSON copiado para a área de transferência.");
             setTimeout(() => { label.textContent = "Copiar JSON"; }, 2000);
+        }
+        
+        async function sendAnswers() {
+            const text = document.getElementById("json-preview-box").textContent;
+            const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyUZ7vdCALgQergcVsYEDrqVZjBOEzIjfvmOZeQ-dO67F-qrCwMxr-M-ZQWYIAUOOo1fA/exec";
+            const TOKEN = "cg-exp-2026-x9k2"
+            
+            const buttonText = document.getElementById("parse-answers");
+            buttonText.textContent = "Enviando...";
+            
+            await fetch(WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify({
+                    ...JSON.parse(text),
+                    token: TOKEN
+                })
+            })
+            .then(() => {
+                buttonText.textContent = "Enviado com Sucesso!";
+            })
+            .catch((err) => {
+                console.err(err);
+                buttonText.textContent = "Erro ao enviar :()";
+            });
         }
 
         function resetExperiment() {
